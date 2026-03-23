@@ -1,0 +1,21 @@
+﻿@model List<cinestar1.Models.Cine>
+@{
+    Layout = "_Layout";
+}
+
+<br/><h1>Nuestros Cines</h1><br/>
+
+@foreach (var cine in Model)
+{
+    <div class="contenido-cine">
+        <img src="~/img/cine/@(cine.Id).1.jpg" width="227" height="170"/>
+        <div class="datos-cine">
+            <h4>@cine.RazonSocial</h4><br/>
+            <span>@cine.Direccion<br/><br/>Teléfono: @cine.Telefonos</span>
+        </div>
+        <br/>
+        <a asp-controller="Home" asp-action="Cine" asp-route-id="@cine.Id">
+            <img src="~/img/varios/ico-info2.png" width="16" height="16"/>
+        </a>
+    </div>
+}

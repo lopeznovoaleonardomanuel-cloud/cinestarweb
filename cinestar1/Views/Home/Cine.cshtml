@@ -1,0 +1,44 @@
+﻿@model cinestar1.Models.DetalleCineViewModel
+@{
+    Layout = "_Layout";
+}
+
+<div class="cine-info">
+    <div class="cine-info-datos">
+        <br/><h1>@Model.Cine.RazonSocial</h1><br/>
+        <p>@Model.Cine.Direccion</p>
+        <p>Teléfono: @Model.Cine.Telefonos</p>
+        <br/>
+        
+        <div class="tabla">
+            @foreach (var tarifa in Model.Tarifas)
+            {
+                <div class="fila">
+                    <div class="celda-titulo">@tarifa.DiasSemana</div>
+                    <div class="celda">@tarifa.Precio</div>
+                </div>
+            }
+        </div>
+        
+        <div class="aviso">
+            <p>Precios incluyen IGV. Al realizar su compra, verifique su comprobante antes de retirarse.</p>
+        </div>
+    </div>
+    <img src="~/img/cine/@(Model.Cine.Id).2.jpg"/>
+</div>
+
+<div class="cine-info-pelicula">
+    <div class="tabla">
+        <div class="fila">
+            <div class="celda-cabecera">Películas</div>
+            <div class="celda-cabecera">Horarios</div>
+        </div>
+        @foreach (var peli in Model.Peliculas)
+        {
+            <div class="fila impar">
+                <div class="celda-titulo">@peli.Titulo</div>
+                <div class="celda">@peli.Horarios</div>
+            </div>
+        }
+    </div>
+</div>

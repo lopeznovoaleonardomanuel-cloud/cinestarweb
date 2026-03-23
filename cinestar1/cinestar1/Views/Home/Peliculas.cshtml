@@ -1,0 +1,30 @@
+﻿@model cinestar1.Models.PeliculasViewModel
+@{
+    Layout = "_Layout";
+}
+
+<br />
+<h1>@ViewBag.Titulo</h1>
+<br />
+
+@foreach (var pelicula in Model.ListaPeliculas)
+{
+    <div class="contenido-pelicula">
+        <div class="datos-pelicula">
+            <h2>@pelicula.Titulo</h2><br />
+            <p>@pelicula.Sinopsis</p>
+            <br />
+            <div class="boton-pelicula">
+                <a asp-controller="Home" asp-action="Pelicula" asp-route-id="@pelicula.Id">
+                    <img src="~/img/varios/btn-mas-info.jpg" width="120" height="30" alt="Ver info" />
+                </a>
+            </div>
+            <div class="boton-pelicula">
+                <a href="@pelicula.Link" target="_blank">
+                    <img src="~/img/varios/btn-trailer.jpg" width="120" height="30" alt="Ver trailer" />
+                </a>
+            </div>
+        </div>
+        <img src="~/img/pelicula/@(pelicula.Id).jpg" width="160" height="226" />
+    </div>
+}

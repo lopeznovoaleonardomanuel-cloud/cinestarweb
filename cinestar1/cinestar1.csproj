@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="Views\Home\cine.cshtml" />
+    <Content Remove="Views\Home\cines.cshtml" />
+    <Content Remove="Views\Home\peliculas.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Views\Home\Cine.cshtml" />
+    <None Include="Views\Home\Cines.cshtml" />
+    <None Include="Views\Home\Pelicula.cshtml" />
+    <None Include="Views\Home\Peliculas.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.0" />
+  </ItemGroup>
+
+</Project>
